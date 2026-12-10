@@ -1,0 +1,16 @@
+{
+  "name": "taskora",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/mobile",
+    "apps/api",
+    "packages/shared"
+  ],
+  "scripts": {
+    "mobile": "npm run start --workspace @taskora/mobile",
+    "api:dev": "npm run build --workspace @taskora/shared && npm run dev --workspace @taskora/api",
+    "api:build": "npm run build --workspace @taskora/shared && npm run build --workspace @taskora/api",
+    "typecheck": "npm run build --workspace @taskora/shared && npm run typecheck --workspace @taskora/shared && npm run typecheck --workspace @taskora/api && npm run typecheck --workspace @taskora/mobile"
+  }
+}

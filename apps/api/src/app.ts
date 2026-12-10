@@ -1,0 +1,17 @@
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import authRoutes from "./routes/authRoutes";
+import taskRoutes from "./routes/taskRoutes";
+import { errorHandler } from "./middleware/errorHandler";
+
+const app = express();
+app.use(helmet());
+app.use(cors());
+app.use(express.json({ limit: "32kb" }));
+app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
+app.use("/api/auth", authRoutes);
+app.use("/api/tasks", taskRoutes);
+app.use(errorHandler);
+
+export default app;

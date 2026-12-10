@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "TASKORA",
+    "slug": "taskora",
+    "scheme": "taskora",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.taskora.mobile"
+    }
+  }
+}
